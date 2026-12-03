@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@tabler/icons@^3.52.0":
-  version "3.52.0"
-  resolved "https://registry.yarnpkg.com/@tabler/icons/-/icons-3.52.0.tgz#3e8656c1c96f6f035e1258d69d44919a458bda29"
-  integrity sha512-dldKlJNfO/gZnGLcIY0X2EFFKIMGwL/rEvTqglvBgAPFiwj9pZOCN5V3Sf0Gyjq6foX4VQmLdOmsS4w5FdWKAw==
+"@tabler/icons@^3.54.0":
+  version "3.54.0"
+  resolved "https://registry.yarnpkg.com/@tabler/icons/-/icons-3.54.0.tgz#d7f2d310f368ef225b0639ab1acb7bfea3df01e2"
+  integrity sha512-Qak+rt5Q89k2fa5yQOE8IulUDoUJneuzEHMJ3NOQf5mvSnmlCY5xARiCi60ba4Doxqv+KbYOhzWtCauehEitBA==
 
 heroicons@^2.2.0:
   version "2.2.0"
