@@ -1,13 +1,6 @@
 module Avo
   module Icons
     module Helpers
-      # Use inline_svg gem but with our own finder implementation.
-      # @param file_name [String] The name of the SVG file (with or without .svg extension)
-      # @param args [Hash] Additional arguments to pass to inline_svg
-      # @return [String] The inline SVG HTML
-      # @example
-      #   svg("heroicons/outline/user", class: "w-6 h-6")
-      #   svg("my-icon", class: "w-4 h-4", aria: { hidden: true })
       def svg(file_name, **args)
         return if file_name.blank?
 
@@ -31,17 +24,14 @@ module Avo
         end
       end
 
-      # Override inline_svg's placeholder, but only for lookups made through
-      # our #svg helper (detected via the asset finder thread-local). Host app
-      # calls to inline_svg/inline_svg_tag keep inline_svg's own behavior.
-      # https://github.com/jamesmartin/inline_svg/blob/main/lib/inline_svg/action_view/helpers.rb#L61
+      # Only lookups made through #svg (the asset finder thread-local) get our placeholder; host calls to inline_svg
+      # keep its own. https://github.com/jamesmartin/inline_svg/blob/main/lib/inline_svg/action_view/helpers.rb#L61
       def placeholder(filename)
         return avo_missing_svg_placeholder(filename) if Thread.current[:inline_svg_asset_finder] == Avo::Icons::SvgFinder
         return super if defined?(super)
 
-        # Minimal silent placeholder for direct calls outside a full ActionView
-        # helper chain. Mirrors inline_svg's default shape only — it does not
-        # consult svg_not_found_css_class or add the extension hint.
+        # Direct calls outside a full ActionView helper chain have no super: mirror inline_svg's default shape only,
+        # without its svg_not_found_css_class or the extension hint.
         escaped_filename = ERB::Util.html_escape_once(filename.to_s)
         "<svg><!-- SVG file not found: '#{escaped_filename}' --></svg>".html_safe
       end
@@ -54,10 +44,7 @@ module Avo
         "<div data-tippy='tooltip' class='#{css_class}' style='width: 2rem; height: 2rem; color: #ef4444;' title='SVG file not found: #{escaped_filename}'><!-- SVG file not found: '#{escaped_filename}' -->#{missing_icon}</div>".html_safe
       end
 
-      # Adapted from the original library, with an ensure so the Avo finder
-      # marker (which #placeholder keys off) cannot outlive the call — even
-      # when the block raises — and any pre-existing finder is restored
-      # instead of clobbered.
+      # Restores the previous finder even if the block raises, as #placeholder keys off it. Adapted from inline_svg:
       # https://github.com/jamesmartin/inline_svg/blob/main/lib/inline_svg/action_view/helpers.rb#L76
       def with_asset_finder(asset_finder)
         previous_asset_finder = Thread.current[:inline_svg_asset_finder]
